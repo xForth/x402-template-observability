@@ -1,0 +1,40 @@
+[package]
+name = "{{ project_name }}"
+version = "0.1.0"
+edition = "2021"
+authors = ["{{ author }}"]
+description = "Production-ready microservice with observability"
+
+[dependencies]
+axum = "0.7"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tower = "0.4"
+tower-http = { version = "0.5", features = ["trace", "cors"] }
+
+# Observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tracing-appender = "0.2"
+
+# OpenTelemetry / Jaeger tracing
+opentelemetry = { version = "0.21", features = ["rt-tokio"] }
+opentelemetry-jaeger = { version = "0.20", features = ["rt-tokio"] }
+tracing-opentelemetry = "0.22"
+
+# Prometheus metrics
+prometheus = "0.13"
+opentelemetry-prometheus = "0.13"
+
+# Other utilities
+uuid = { version = "1.0", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+dotenv = "0.15"
+x402 = "0.7"
+anyhow = "1.0"
+thiserror = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = true

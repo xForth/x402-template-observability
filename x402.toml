@@ -1,0 +1,47 @@
+[template]
+name = "Microservice with Observability"
+description = "Production-ready microservice with comprehensive observability (tracing, metrics, structured logging)"
+version = "0.1.0"
+authors = ["{{ author }}"]
+repository = "https://github.com/{{ author_github }}/{{ project_name }}"
+tags = ["axum", "observability", "tracing", "metrics", "production"]
+
+[template.min_versions]
+rust = "1.70.0"
+cargo_x402 = "0.1.0"
+
+[parameters.project_name]
+type = "string"
+description = "Project name"
+pattern = "^[a-z0-9][a-z0-9-]*[a-z0-9]$"
+default = "my-microservice"
+
+[parameters.author]
+type = "string"
+description = "Author name"
+default = "Your Name"
+
+[parameters.author_github]
+type = "string"
+description = "GitHub username"
+default = "github-user"
+
+[parameters.port]
+type = "string"
+description = "Server port"
+pattern = "^[0-9]{4,5}$"
+default = "3000"
+
+[parameters.jaeger_enabled]
+type = "boolean"
+description = "Enable Jaeger tracing"
+default = true
+
+[parameters.prometheus_enabled]
+type = "boolean"
+description = "Enable Prometheus metrics"
+default = true
+
+[files]
+include = ["src/**", "Cargo.toml", ".env.example", "Dockerfile", ".dockerignore", ".gitignore", "README.md"]
+exclude = [".git", "target", "*.lock"]
